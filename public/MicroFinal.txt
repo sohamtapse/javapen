@@ -1,0 +1,557 @@
+P1
+package exp_1;
+import java.awt.*;
+import java.applet.*;
+import java.awt.event.*;
+public class KeyEventDemo extends
+Applet implements KeyListener {
+String msg = "";
+public void init() {
+addKeyListener(this);
+}
+public void
+keyReleased(KeyEvent k) {
+showStatus("Key
+Released");
+repaint();
+}
+public void keyTyped(KeyEvent
+k) {
+msg += k.getKeyChar();
+showStatus("Key Typed");
+repaint();
+}
+public void
+keyPressed(KeyEvent k) {
+showStatus("Key
+Pressed");
+repaint();
+}
+public void paint(Graphics g) {
+g.drawString(msg, 10, 10);
+}
+}
+
+P2
+package exp_2;
+import java.awt.*;
+import java.awt.event.*;
+public class MouseListenerExample extends
+Frame implements MouseListener{
+Label l;
+MouseListenerExample(){
+addMouseListener(this);
+l=new Label();
+l.setBounds(20,50,100,20);
+add(l);
+setSize(300,300);
+setLayout(null);
+setVisible(true);
+}
+public void
+mouseClicked(MouseEvent e) {
+l.setText("Mouse Clicked");
+}
+public void
+mouseEntered(MouseEvent e) {
+l.setText("Mouse Entered");
+}
+public void mouseExited(MouseEvent
+e) {
+l.setText("Mouse Exited");
+setVisible(true);
+}
+public void
+mousePressed(MouseEvent e) {
+l.setText("Mouse Pressed");
+}
+public void
+mouseReleased(MouseEvent e) {
+l.setText("Mouse Released");
+}
+public static void main(String[] args)
+{
+new MouseListenerExample();
+}
+}
+
+P4.2B
+GFG
+package exp_4;
+
+while(rs.next()) {
+System.out.println(
+rs.getString(1) + " " +
+rs.getString(2) + " " +
+rs.getString(3) + " " +
+rs.getString(4) + " " +
+rs.getString(5)
+);
+}
+
+import java.sql.*;
+public class GFG {
+public static void main(String[]
+args) {
+Connection con = null;
+PreparedStatement ps = null;
+ResultSet rs = null;
+
+System.out.println("Data
+Inserted Successfully");
+// Step 3: RETRIEVE data
+String selectQuery = "SELECT
+* FROM collegedata";
+rs =
+con.createStatement().executeQuery(se
+lectQuery);
+System.out.println("\nTable
+Data:");
+
+P5.1
+package exp_5;
+public class PalindromeString {
+public static void main(String[] args) {
+
+}
+}
+CREATE DATABASE college;
+USE college;
+CREATE TABLE collegedata(
+name VARCHAR(50),
+short VARCHAR(10),
+email VARCHAR(50),
+address VARCHAR(50),
+phno VARCHAR(15)
+);
+INSERT INTO collegedata VALUES
+('ABC','A','abc@gmail.com','Pune','12
+34567890');
+SELECT * FROM collegedata;
+
+add(jp);
+bsubmit.addActionListener(new
+ActionListener(){
+public void
+actionPerformed(ActionEvent arg0) {
+String val =
+tname.getText();
+JLabel l1 = new
+JLabel("Welcome "+val);
+int sub1 =
+Integer.parseInt(tMath.getText());
+int sub2 =
+Integer.parseInt(tScience.getText());
+int sub3 =
+Integer.parseInt(tEnglish.getText());
+int sum =
+sub1+sub2+sub3;
+float average =
+sum/3;
+JLabel l2 = new
+JLabel("Average "+ average);
+JPanel jip = new
+JPanel();
+jip.add(l1);
+jip.add(l2);
+JFrame inf = new
+JFrame();
+
+Class.forName("com.mysql.cj.jdbc.Driver");
+// Step 2: Create connection
+Connection con =
+DriverManager.getConnection(
+"jdbc:mysql://localhost:3306/student",
+"root",
+"1234"
+);
+// Step 3: Create statement
+Statement stmt = con.createStatement();
+
+}
+P5.2
+package exp_5;
+public class PalindromeNumber {
+public static void main(String[] args) {
+int num = 3553;
+int reversed = 0, remainder;
+
+while(num != 0) {
+remainder = num % 10;
+reversed = reversed * 10 + remainder;
+num = num / 10;
+}
+if(original == reversed) {
+System.out.println(original + " is
+Palindrome");
+} else {
+System.out.println(original + " is NOT
+Palindrome");
+}
+}
+}
+
+package exp_6;
+System.out.println("IP Address: " +
+ip.getHostAddress());
+} catch(Exception e) {
+System.out.println(e);
+}
+}
+}
+
+CREATE TABLE studentdata(
+rollno int(5) primary key,
+studentname varchar(10),
+emailid varchar(20),
+departmentname varchar(20)
+);
+INSERT INTO studentdata VALUES
+('1','A','a@gmail.com','ENTC'),
+('2','B','b@gmail.com','ENTC'),
+('3','C','c@gmail.com','ENTC');
+SELECT * FROM studentdata;
+P4.2A
+Coneection.java
+package exp_4;
+import java.sql.*;
+
+// Step 5: Display data
+while(rs.next()) {
+System.out.println(
+rs.getString(1) + " " +
+rs.getString(2) + " " +
+rs.getString(3) + " " +
+rs.getString(4)
+);
+}
+
+Class.forName("com.mysql.cj.jdbc.Driver");
+
+// Step 6: Close connection
+con.close();
+
+// Create connection
+Connection con =
+DriverManager.getConnection(
+"jdbc:mysql://localhost:3306/college",
+"root",
+"1234"
+);
+return con;
+
+} catch(Exception e) {
+System.out.println(e);
+}
+
+} catch(Exception e) {
+System.out.println(e);
+return null;
+}
+
+}
+}
+
+}
+}
+
+P7
+ECLIPSE
+package exp_7;
+import java.sql.*;
+
+String email =
+rs1.getString("email");
+String deptNum =
+rs1.getString("deptNum");
+String salary =
+rs1.getString("salary");
+
+public class databaseApplication {
+public static void main(String[] args)
+throws ClassNotFoundException,
+SQLException {
+
+System.out.println(empNumber +
+"," + lastName + "," +
+firstName + "," + email + "," +
+deptNum + "," + salary);
+}
+
+String QUERY = "select * from
+employee_details";
+
+} catch (SQLException e) {
+e.printStackTrace();
+}
+
+Class.forName("com.mysql.cj.jdbc.Driver");
+
+}
+}
+
+try(Connection conn =
+DriverManager.getConnection(
+"jdbc:mysql://localhost:3306/employee",
+"root", "1234")) {
+Statement statemnt1 =
+conn.createStatement();
+ResultSet rs1 =
+statemnt1.executeQuery(QUERY);
+
+P6
+
+CREATE DATABASE student;
+USE student;
+
+public class connection {
+public static Connection connectDB() {
+try {
+// Load driver
+
+}
+public static void main(String[] args)
+ReportCard rc = new
+ReportCard();
+rc.setSize(300, 200);
+rc.setVisible(true);
+}
+}
+
+MySQL
+
+// Step 4: Execute SELECT query
+ResultSet rs =
+stmt.executeQuery("SELECT * FROM
+studentdata");
+
+{
+
+// Compare
+
+System.out.println("Host Name: " +
+ip.getHostName());
+
+try {
+// Step 1: Load driver
+
+}
+
+int original = num;
+
+public class InetDemo {
+public static void main(String[] args) {
+try {
+InetAddress ip =
+InetAddress.getByName("www.Facebook.c
+om");
+
+class databaseClass {
+public static void main(String args[]) {
+
+});
+
+// Reverse string
+for(int i = length - 1; i >= 0; i--) {
+reverseStr = reverseStr + str.charAt(i);
+}
+
+import java.io.*;
+import java.net.*;
+
+import java.sql.*;
+
+100);
+
+int length = str.length();
+
+if(str.toLowerCase().equals(reverseStr.toLower
+Case())) {
+System.out.println(str + " is
+Palindrome");
+} else {
+System.out.println(str + " is NOT
+Palindrome");
+}
+}
+
+P4.1
+ECLIPSE
+
+inf.setVisible(true);
+inf.add(jip);
+inf.setSize(300,
+
+String str = "Radar";
+String reverseStr = "";
+
+} catch(Exception e) {
+System.out.println(e);
+}
+
+// Step 1: Connect to DB
+con = connection.connectDB();
+try {
+// Step 2: INSERT data
+String insertQuery = "INSERT
+INTO collegedata
+VALUES('XYZ','X','xyz@gmail.com','
+Mumbai','9999999999')";
+ps =
+con.prepareStatement(insertQuery);
+ps.execute();
+
+P3
+package exp_3;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+public class ReportCard extends JFrame {
+JPanel jp = new JPanel();
+JLabel lname = new JLabel();
+JButton bsubmit = new
+JButton("Submit");
+JTextField tname = new
+JTextField(20);
+JLabel lMath = new JLabel();
+JTextField tMath = new
+JTextField(20);
+JLabel lScience = new JLabel();
+JTextField tScience = new
+JTextField(20);
+JLabel lEnglish = new JLabel();
+JTextField tEnglish = new
+JTextField(20);
+public ReportCard() {
+lname.setText("Enter Name");
+jp.add(lname);
+jp.add(tname);
+lMath.setText("Enter Math
+Marks");
+jp.add(lMath);
+jp.add(tMath);
+lScience.setText("Enter Science
+Marks");
+jp.add(lScience);
+jp.add(tScience);
+lEnglish.setText("Enter English
+Marks");
+jp.add(lEnglish);
+jp.add(tEnglish);
+jp.add(bsubmit);
+
+while(rs1.next()) {
+int empNumber =
+rs1.getInt("empNumber");
+String lastName =
+rs1.getString("lastName");
+String firstName =
+rs1.getString("firstName");
+
+MySQL
+CREATE DATABASE employee;
+USE employee;
+CREATE TABLE employee_details (
+empNumber INT,
+lastName VARCHAR(50),
+firstName VARCHAR(50),
+email VARCHAR(255),
+deptNum INT,
+salary INT
+);
+INSERT INTO employee_details VALUES
+(1,'A','B','AB@gmail.com',45,4500),
+(2,'C','D','CD@gmail.com',7,1200),
+(3,'E','F','EF@gmail.com',4,1234);
+SELECT * FROM employee_details;
+
+P8
+Hello.java
+package exp_8;
+
+// Bind object
+registry.bind("Hello", stub);
+System.err.println("Server ready");
+
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+// Creating Remote interface
+public interface Hello extends Remote {
+void printMsg() throws RemoteException;
+}
+
+} catch (Exception e) {
+System.err.println("Server exception: " +
+e.toString());
+e.printStackTrace();
+}
+}
+}
+
+ImplExample
+package exp_8;
+
+Client.java
+package exp_8;
+
+// Implementing the remote interface
+public class ImplExample implements Hello {
+
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+
+// Implementing the method
+public void printMsg() {
+System.out.println("This is an example RMI
+program");
+}
+}
+
+public class Client {
+
+Server.java
+package exp_8;
+import java.rmi.registry.Registry;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.server.UnicastRemoteObject;
+
+private Client() {}
+public static void main(String[] args) {
+try {
+// Get registry
+Registry registry =
+LocateRegistry.getRegistry(null);
+// Lookup object
+Hello stub = (Hello)
+registry.lookup("Hello");
+// Call remote method
+stub.printMsg();
+
+public class Server extends ImplExample {
+public Server() {}
+public static void main(String args[]) {
+try {
+// Create object
+ImplExample obj = new ImplExample();
+// Export object
+Hello stub = (Hello)
+UnicastRemoteObject.exportObject(obj, 0);
+// Get registry
+Registry registry =
+LocateRegistry.getRegistry();
+
+} catch (Exception e) {
+System.err.println("Client exception: " +
+e.toString());
+e.printStackTrace();
+}
+}
+}
+
+
